@@ -1,0 +1,188 @@
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ pwd
+/c/AI Training/Unix
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+File-1.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat File-1.txt
+HEELLOO!
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls -l
+total 1
+-rw-r--r-- 1 raafi 197609 8 Oct 27 11:58 File-1.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ whoami
+raafi
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ who
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat File-1.txt
+HEELLOO!
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat > File-2.txt
+HII
+RAAFIYA
+HOW ARE YOU?
+
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+File-1.txt  File-2.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat File-2.txt
+HII
+RAAFIYA
+HOW ARE YOU?
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat File-2.txt
+HII
+RAAFIYA
+HOW ARE YOU?
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ mkdir Sampe
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ mkdir Sample
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+File-1.txt  File-2.txt  Sample/
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls -l
+total 2
+-rw-r--r-- 1 raafi 197609  8 Oct 27 11:58 File-1.txt
+-rw-r--r-- 1 raafi 197609 25 Oct 27 12:05 File-2.txt
+drwxr-xr-x 1 raafi 197609  0 Oct 27 12:12 Sample/
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cd Sample
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ ls -l
+total 0
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ cat > File-3.txt
+My name is Raafiya
+
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ ls -l
+total 1
+-rw-r--r-- 1 raafi 197609 20 Oct 27 12:16 File-3.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ mkdir Dummy
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ ls
+Dummy/  File-3.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ rmdir Dummy
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ ls
+File-3.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ cd ..
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cp File-1.txt Newfile.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+File-1.txt  File-2.txt  Newfile.txt  Sample/
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat Newfile.txt
+HEELLOO!
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat File-1.txt
+HEELLOO!
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ mv Newfile.txt Movedfile.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+File-1.txt  File-2.txt  Movedfile.txt  Sample/
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls -l
+total 3
+-rw-r--r-- 1 raafi 197609  8 Oct 27 11:58 File-1.txt
+-rw-r--r-- 1 raafi 197609 25 Oct 27 12:05 File-2.txt
+-rw-r--r-- 1 raafi 197609  8 Oct 27 12:24 Movedfile.txt
+drwxr-xr-x 1 raafi 197609  0 Oct 27 12:19 Sample/
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cp File-1.txt Sample/
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cd Sample
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ ls
+File-1.txt  File-3.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ cd ..
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cp File-2.txt Sample/File-2copy.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cd Sample
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ ls
+File-1.txt  File-2copy.txt  File-3.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ cd ..
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+File-1.txt  File-2.txt  Movedfile.txt  Sample/
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ mv Movedfile.txt Sample/New-moved.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cd Sample
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ ls
+File-1.txt  File-2copy.txt  File-3.txt  New-moved.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ date
+Tue Oct 27 13:55:32 IST 2026
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ time
+
+real    0m0.002s
+user    0m0.000s
+sys     0m0.000s
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$ uptime
+bash: uptime: command not found
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix/Sample (main)
+$
