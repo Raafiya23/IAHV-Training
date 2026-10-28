@@ -1,0 +1,177 @@
+raafi@Raafiya23 MINGW64 /c/AI Training (main)
+$ ls
+ First.txt  'Git & GitHub'/   Second.txt   Third.txt   Unix/
+
+raafi@Raafiya23 MINGW64 /c/AI Training (main)
+$ cd Unix
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls
+ File-1.txt   File-2.txt   Sample/  'Unix Commands set 1.txt'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls -l
+total 10
+-rw-r--r-- 1 raafi 197609    8 Oct 27 11:58  File-1.txt
+-rw-r--r-- 1 raafi 197609   25 Oct 27 12:05  File-2.txt
+drwxr-xr-x 1 raafi 197609    0 Oct 27 12:33  Sample/
+-rw-r--r-- 1 raafi 197609 4510 Oct 27 15:12 'Unix Commands set 1.txt'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ chmode 764 File-1.txt
+bash: chmode: command not found
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ chmod 764 File-1.txt
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls -l
+total 10
+-rw-r--r-- 1 raafi 197609    8 Oct 27 11:58  File-1.txt
+-rw-r--r-- 1 raafi 197609   25 Oct 27 12:05  File-2.txt
+drwxr-xr-x 1 raafi 197609    0 Oct 27 12:33  Sample/
+-rw-r--r-- 1 raafi 197609 4510 Oct 27 15:12 'Unix Commands set 1.txt'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ echo "Helloo!"
+Helloo!
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ cat > Prgm-1.sh
+echo "Hello there!!"
+echo 5+6
+echo "Hi "
+echo "   hi  "
+
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ ls -l
+total 11
+-rw-r--r-- 1 raafi 197609    8 Oct 27 11:58  File-1.txt
+-rw-r--r-- 1 raafi 197609   25 Oct 27 12:05  File-2.txt
+-rw-r--r-- 1 raafi 197609   63 Oct 28 09:59  Prgm-1.sh
+drwxr-xr-x 1 raafi 197609    0 Oct 27 12:33  Sample/
+-rw-r--r-- 1 raafi 197609 4510 Oct 27 15:12 'Unix Commands set 1.txt'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ Prgm-1.sh
+bash: Prgm-1.sh: command not found
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Prgm-1.sh
+Hello there!!
+Prgm-1.sh: line 4: unexpected EOF while looking for matching `"'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Prgm-1.sh
+Hello there!!
+5+6
+hi
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Prgm-1.sh
+Hello there!!
++
+hi
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Prgm-1.sh
+Hello there!!
+Prgm-1.sh: line 2: syntax error near unexpected token `('
+Prgm-1.sh: line 2: `echo $ (5 + 6)'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Prgm-1.sh
+Hello there!!
+Prgm-1.sh: line 2: 5+6: command not found
+
+hi
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Prgm-1.sh
+Hello there!!
+Prgm-1.sh: line 2: 5: command not found
+
+hi
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Prgm-1.sh
+Hello there!!
+11
+hi
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Addition.sh
+Enter 2 numbers
+10
+5
+Addition.sh: line 4: ans: command not found
+
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Addition.sh
+Enter 2 numbers
+10
+6
+16
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Evenodd.sh
+Enter a number:
+9
+Evenodd.sh: line 6: syntax error near unexpected token `else'
+Evenodd.sh: line 6: `else'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Evenodd.sh
+Enter a number:
+9
+Evenodd.sh: line 8: syntax error near unexpected token `fi'
+Evenodd.sh: line 8: `fi'
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Evenodd.sh
+Enter a number:
+9
+Evenodd.sh: line 4: [1: command not found
+9 is odd
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Evenodd.sh
+Enter a number:
+9
+Evenodd.sh: line 4: [1: command not found
+9 is odd
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Evenodd.sh
+Enter a number:
+9
+9 is odd
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Filecheck.sh
+Enter file name:
+File-1.txt
+file exists
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Filecheck.sh
+Enter file name:
+File-5.txt
+File does not exist
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Weekday.sh
+Enter a number:
+5
+Friday
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$ bash Weekday.sh
+Enter a number:
+8
+Wrong Input
+
+raafi@Raafiya23 MINGW64 /c/AI Training/Unix (main)
+$

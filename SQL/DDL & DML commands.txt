@@ -1,0 +1,33 @@
+create table emp(
+    empid number(4),
+    ename varchar(10) not null,
+    addr varchar(25),
+    city varchar(15),
+    constraints pk_empid primary key(empid)
+);
+
+desc emp;
+
+alter table emp add ph number(10);
+
+alter table emp modify ename varchar(20);
+
+create table dummy(
+    id number(4),
+    name varchar(10)
+);
+
+drop table dummy;
+
+insert into emp values(101, 'Riya', 'Big Street', 'Chennai', 987654);
+insert into emp values(102, 'Sid', 'Street', 'Banglore', 987764);
+
+select * from emp;
+
+insert into emp (empid, ename) values (103, 'Bob');
+insert into emp (empid, ename) values (104, 'Ell');
+
+update emp set city='Chennai' where empid=103;
+update emp set city='Banglore' where empid=104;
+
+delete emp where empid=104;
