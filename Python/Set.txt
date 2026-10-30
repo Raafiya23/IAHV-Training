@@ -1,0 +1,31 @@
+>>> set1={1,2,3,4,2}
+>>> set1
+{1, 2, 3, 4}
+>>> items=set()
+>>> items.add('pen')
+>>> items
+{'pen'}
+>>> items.add('pencil','box')
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: set.add() takes exactly one argument (2 given)
+>>> items.add('pencil')
+>>> items
+{'pen', 'pencil'}
+>>> items.add('pen')
+>>> set1
+{1, 2, 3, 4}
+>>> set1.update(3,10)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'int' object is not iterable
+>>> set1.update([3,10])
+>>> set1
+{1, 2, 3, 4, 10}
+>>> set1.update([11,12,3,10,14,2])
+>>> set1
+{1, 2, 3, 4, 10, 11, 12, 14}
+>>> list1=[1,2,22,24]
+>>> set1.update(list1)
+>>> set1
+{1, 2, 3, 4, 10, 11, 12, 14, 22, 24}

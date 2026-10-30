@@ -1,0 +1,24 @@
+a={1,2,3}
+>>> b={3,4,5}
+>>> (a | b)
+{1, 2, 3, 4, 5}
+>>> (a & b)
+{3}
+>>> (a - b)
+{1, 2}
+>>> (b - a)
+{4, 5}
+>>> (a ^ b)
+{1, 2, 4, 5}
+>>> {1,2}.issubset(a)
+True
+>>> a1={1,2}
+>>> b1={4,5}
+>>> a1.issubset(a)
+True
+>>> b1.issubset(a)
+False
+>>> b1.issubset(b)
+True
+>>> a1.issubset(b)
+False

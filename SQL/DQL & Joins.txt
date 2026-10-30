@@ -1,0 +1,179 @@
+select * from tab;
+
+desc emp;
+
+select * from emp;
+
+select empid,ename,city from emp;
+select empid as "id", ename as "Name",city as "Place" from emp;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid = 102;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where city = 'Chennai';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid = 102 and empid = 103;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid = 102 and city = 'Chennai';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid = 102 and city = 'Banglore';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid = 103 or city = 'Chennai';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid = 102 or empid = 103;
+
+insert into emp (empid, ename, city) values (104, 'Sofia', 'Hyderabad');
+insert into emp (empid, ename, city) values (105, 'Kiara', 'Banglore');
+insert into emp (empid, ename, city) values (106, 'Alia', 'Hyderabad');
+insert into emp (empid, ename, city) values (107, 'Steve', 'Chennai');
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid BETWEEN 102 and 106;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid in (101, 103, 105); //Selects multiple values in range//
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where empid not in (101, 103, 105);
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where ename like 'S%';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where ename like '%a';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where ename like '_i_';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+where city like '%e%';
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+order by empid;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+order by empid desc;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+order by city;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+order by city, empid;
+
+select empid as "id", ename as "Name",city as "Place" 
+from emp
+order by city desc, empid;
+
+select count(*) 
+from emp;
+
+select min(empid) as "First emp"
+from emp;
+
+select max(empid) as "Last emp"
+from emp;
+
+select city as "Place" 
+from emp
+group by city;
+
+select city as "Place", count(*) as "No_of_emp" 
+from emp
+group by city;
+
+select city as "Place", count(*) as "No_of_emp" 
+from emp
+group by city, ph 
+having ph is not null;
+
+select city as "Place", count(*) as "No_of_emp" 
+from emp
+group by city, ph 
+having ph is null;
+
+select city as "Place", count(*) as "No_of_emp" 
+from emp
+where empid > 103
+group by city, ph 
+having ph is null;
+
+//Joins 
+create table dept (
+    deptno number(3),
+    dname varchar(6)
+);
+
+insert into dept values (10, 'HR');
+insert into dept values (20, 'CSE');
+insert into dept values (30, 'IT');
+insert into dept values (40, 'R&D');
+
+select * from dept;
+
+select * from emp;
+
+alter table emp add deptno number(3); 
+alter table dept add constraints pk_deptno primary key(deptno);
+alter table emp add constraint fk_deptno foreign key(deptno) references dept(deptno);
+
+update emp set deptno = 10 where empid = 101;
+update emp set deptno = 20 where empid = 102;
+update emp set deptno = 30 where empid = 103;
+update emp set deptno = 10 where empid = 104;
+update emp set deptno = 30 where empid = 105;
+
+//Inner Join
+select e.empid as "eno", e.ename as "name_of_emp", e.city as "place", d.dname as "department"
+from emp e join dept d
+on e.deptno = d.deptno;
+
+select e.empid as "eno", e.ename as "name_of_emp", e.city as "place", d.dname as "department"
+from emp e join dept d
+on e.deptno = d.deptno
+order by d.dname, e.empid;
+
+//Left Outer Join
+select e.empid as "eno", e.ename as "name_of_emp", e.city as "place", d.dname as "department"
+from emp e left outer join dept d
+on e.deptno = d.deptno
+order by d.dname, e.empid;
+
+//Right Outer Join
+select e.empid as "eno", e.ename as "name_of_emp", e.city as "place", d.dname as "department"
+from emp e right outer join dept d
+on e.deptno = d.deptno
+order by d.dname, e.empid;
+
+//Full Outer Join
+select e.empid as "eno", e.ename as "name_of_emp", e.city as "place", d.dname as "department"
+from emp e full outer join dept d
+on e.deptno = d.deptno
+order by d.dname, e.empid;
+
+//Cross Join
+select e.empid as "eno", e.ename as "name_of_emp", e.city as "place", d.dname as "department"
+from emp e cross join dept d;
