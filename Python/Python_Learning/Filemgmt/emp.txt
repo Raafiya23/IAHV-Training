@@ -1,0 +1,4 @@
+Empid, Name, Ph 
+101, Alice, 9876345 
+102, Bob, 9876325 
+103, Carol, 987654 
