@@ -1,0 +1,15 @@
+langchain
+langchain-community
+langchain-google-genai
+langchain-huggingface
+langchain-text-splitters
+langgraph
+pypdf
+faiss-cpu
+sentence-transformers
+python-dotenv
+python-docx
+python-pptx
+openpyxl
+pillow
+pytesseract

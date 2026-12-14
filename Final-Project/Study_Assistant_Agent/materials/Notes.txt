@@ -1,0 +1,256 @@
+API connects 2applications and the interactions btw them.
+The appli programs interact through request and responses, they are http request and responses.
+Any applications that works in presentation layer, application layer, db layer.
+presentation layer handles the ui/ux-frond-end
+Application layer holds the business logic-Back-end
+Db layer holds the db
+
+http response code
+
+1xx-
+2xx-success
+3xx-redirection
+4xx-client-side error
+5xx -server-side error
+using http responses, RESTFUL API'S are created. Any API that follows RESTFUL archi, is the REST API
+There are three types for creating python API
+1.DJANGO
+2.FLASK
+3.FAST API
+flask framework
+flask is a light weight framework used for creating API,we can pass http request by providing routes.
+Http responses are returned back
+
+3/11/2026
+
+EDA-Exploratory data analysis
+It is a part of analyzing a data before it fed to the algorithms. So, the data is preprocessed before it is analyzed
+Data pre-processing is an important factor before analysis. In this analysis we work on handling missing values, dropping the unwanted data and working with the data, ie.mandatory
+
+For EDA data is read from the dataset, this data are processed using package like numpy, pandas, etc and pre-processed
+
+**PANDAS:**python package used for data processing, it has 2types for data structure:
+1.Series-handles 1d data
+2.Dataframes-handles multi-d data
+
+Matlib: Low-level library that can manipulate hw visualization. There are many types of plots provided in the package. Some common plots are line plot, bar plot, scatter plot, piplot, candle stick plot etc.
+**Seaborn:**high-level library that works on matplotlib. It provides multiple charts that enhance the visual. It includes the plots in matplotlib along with other charts like heatmap, histogram, etc
+
+5/11
+There are many models in LLM. some of them are openAi, Gemini, Claude, deepsink, etc.
+
+10/11/2026
+
+What are vector db?
+ VDB are used in GenAI and Rag, to store and retrieve relevant information. This store embeddings for processing the user query.
+Stores all the relevant documents needed for knowledge in a generative model.
+Uses semantic similarity searches to perform retrieval on user query
+Documents,
+split into chunks
+embedding model
+vectors
+v db
+
+what is vector?
+Text converted into list of numbers.
+
+They represent the meaning of the text mathematically.
+Two text with similar meaning are close to each other
+
+When a user query is forwarded it is broken into chunks and forwarded into an embedded model.it create vector for the user queries and compares it with the vdb for semantic similarity check. Then the most similar chunks are identified and forwarded to the llm for generating the response.
+
+The common prominent vdb are: FAISS,CHROMA,PINECONE,PGVECTOR, ETC
+
+FAISS-search lib for limited data storage.
+Chroma- used in development environment for creating agents.
+Pinecone-used for production level envi that need clod storage for scalable appli
+these are followed in a complete AI agent
+once user is generated it is compared for semantic similarity with the vdb.
+High semantic similarity represents a higher score
+
+11/11/26
+
+RAG means retrieval augmented generation: A technique where relevant information is retrieved from a knowledge base and provided an LLM as context before generating the answer.
+
+without RAG LLM generate responses based the pretrained knowledge, it might lead to incorrect response, or hallucination.
+
+Hallucination occurs in AI when llm creates a response without sufficient context just to ans the user query.
+both the user query and retrieved content is forwarded to llm to generate the final user response. The llm will answer based upon the pretrained knowledge as well as the current context. This response will be very close to accuracy and hallucination and probability is heavily reduced.
+
+RAG archi is completely based upon RAG pipeline.
+The pipeline starts
+There are two standard:
+1.pretrained knowledge base-Used to train the model
+2.context sensitive knowledge base-used for in RAG based on user query.
+RAG uses the context knowledge base for updated augmented response.
+The knowledge base then follows the  RAG pipeline to extract, tokenize, chunk the data and create embeddings. The embeddings are then moved to the vector db.
+The user query is then tokenized and embedded. Similarity search is then performed on the context knowledge base.
+ RAG then forwards the user query and retrieved context to LLM to generate the response, the response that generated is very close to expected results without hallucination.
+
+
+RAG PHASES:
+Phase1:Happens before the user ask the question. This involves collection of doc and data, loading them ,splitting them into chunks, embedding and storage in vector db. This phase is called as indexing phase
+Phase2:Starts after the users asks query. The users query is tokenized, embedded and similarity search is conducted on the collected vector db in phase1.The top "K" relevant ans or chunks along with the tokenized user query is forwarded to LLM for generating the response. This phase has retrieval and generation activities.
+
+Chunks are used RAG to filter the passage of the relevant context to the LLM without chunking the entire knowledge phase will be forwarded to the llm, resulting in delayed response.
+Instead of sending all the chunks to the LLM, top "K" chunks with the highest similarity score will be forwarded to LLM.
+
+Vector DB in RAG:
+VDB are used for storing. It is mostly in retrieval of phase2,The data stored in VDB forms the primary source in RAG embedding and semantic search of the user query.
+ChromDB/VGvector/any other vdb performs the retrieval of related chunks. After that LLM process the llm generated activity. This is the core of RAG
+Normal LLM VS RAG based LLM:
+Normal LLM
+1.Normal LLM  uses predefines knowledge
+2.Might be outdated
+3.Generate ans with hallucination
+4.Generative based
+5.Generic qns are good with NLLM
+6.Doc require is not available in NLLM
+RAG
+1.Augments with retrieved knowledge
+2.Uses current data
+3.Does not hallucinate
+4.Uses vector databases
+5.Specific qns require RAG
+6.RAG can retrieve pub & private doc based on ethical consideration
+
+RAG FINE-TUNING
+
+Fine-tuning refers to training the model based upon models hyper parameters. It improves the accuracy of prediction of classification
+teaches the model how to behave
+
+RAG-used for providing relevant info of query at any time. It is mostly used for looking up current data and context before responding to the user query. Gives the models information to use while answering
+
+13/11/26
+
+LANGCHAIN-Its is a framework for building AI agent applications. This framework allows to combine with external end-tools like files user tools, API's memory and external AI agents.
+Lang chain helps in creating complete applications were the agent can connect with multiple systems and provide responses. The lang chain also connects with lang graph state fullness and lang smith for debugging and monitoring. Lang chain provides a common interface through which it can connect to multiple options required for the user query. we don't have to write all the integration from scratch.
+LLM's when used directly provide a standard template for connection based on the model, the user has to customize it every single time, with lang chain a common abstraction around models is provided. So that the appli remains consistent.
+
+LANG-CHAIN prompt templates
+One of the basic functionalities of lang chain templating is to make the prompt standard, that is done with langchain_core.prompts package. The prompt is templated as per the requirement and can be invoked using prompt.invoke function. This reduces the manual construction of prompts every single time and provide prompt as a reusable component**.**
+
+LANGCHAIN AND RAG
+
+Langchain provide integration for all RAG activities in phase1 and phase2.It integrates with embeddings, vector stores retrieval, component selection and LLM. Langchain integrates with the whole RAG application
+
+LANGCHAIN IN RETRIEVAL:
+
+After the user query the retriever takes top "k" relevant chunks and forwards it LLM with the given context.
+
+LANGCHAIN & VECTOR DB:
+ Langchain does not replace vector DB. It provides a common interface to work with multiple vector store. Langchain provides integration with multiple vector stores.
+
+LANGCHAIN AGENTS:
+
+Langchain agents decide on which tool to forward the user query rather than forwarding everything to LLM.
+
+LANGCHAIN ECOSYSTEM:
+ The langchain eco-system broadly divides into the following sections:
+Langchain can choose the following
+1.Models-openai/claude/genai
+2.Retrieval-vdb, files of var types/SQL
+3.Tools- API's, Python
+
+After choosing all the above it is forwarded to RAG, AI-agents than Langgraph and lngsmith for state fullness and debugging and monitoring
+
+17/11/26
+
+**AI AGENTS:**AI agents are autonomous systems that perceive their envi, reason about goals, and take actions with the help of LLM's when needed on behalf of a human user.
+
+Characteristics:
+
+1.Autonomy
+2.Goal-directed behavior
+3.Reasonng and planning
+4.Perception
+5.Action
+6.Memory and adaptation
+7.Tool use
+
+Types of AI agents
+
+1.Learning agents
+2.Simple reflex agents
+3.Utility-Based agents
+4.Goal-Based agents
+5.Model-Based Reflex agents
+
+
+ARCHI:
+3levels
+1.Simple agent-Individual agent working with tools and environment to achieve a goal
+2.Multiagent-Two or more agents communicate with one another for collaboration towards a goal
+3.Human-agent - The agent work autonomously as well as interact with humans
+
+Agent behavior
+AI agents behavior is based on internal traits, environmental context, and social feedback.
+
+Levels:6 levels
+
+L0-L1-Rule-based systems
+L2-L3-Agents using tools, observing and acting in multi-step workflow(not autonomous)
+L4-L5-Fully autonomous
+L6-Similar to personal assistant. Maintain long-term context
+
+Governance and responsible AI:
+
+System design-
+Governance
+Responsible AI
+
+Not every appli uses LLM is an AI agent.An AI agent allows the model to determine sets of actions dynamically.
+
+AI AGENT WORKFLOW
+receive a goal
+decide
+Act using a tool
+observe result
+continue or finish
+
+This is often called the agent loop
+
+Components of AI Agents:
+
+1.Model(LLM)
+2.Tools(Ext tools)
+3.Control logic
+4.State and memory
+Both langchain and langgraph help in designing an ai agent.These forms the building block for creating the complete autonomous AI agent that can decide on tools pursue a goal and branch to a decision on what  to do next.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+https://iahv.tekstac.com/login/index.php?loginredirect=1
